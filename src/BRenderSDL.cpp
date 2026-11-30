@@ -293,9 +293,9 @@ HRESULT CBRenderSDL::InitRenderer(int width, int height, bool windowed, float up
 	if (desktopModeRequested == true) flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
 
 #ifdef __IPHONEOS__
-	// allow all orientations, SDL restricts them to what Info.plist declares for the
-	// device (iPhone: landscape, iPad: all four - required for iPadOS 27)
-	SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight Portrait PortraitUpsideDown");
+	// landscape only (left + right). Info.plist must match, including the iPad key,
+	// and UIRequiresFullScreen must be set so iPadOS honors the lock.
+	SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
 #endif
 
 	m_Win = SDL_CreateWindow("WME Lite",
